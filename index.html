@@ -15,30 +15,83 @@
 if (/[?&]go\b/.test(location.search)) location.replace('https://script.google.com/a/macros/suzuya-c.com/s/AKfycbyV7YtMBVql9njPkH8cZOTArw7f19muSaeMtfnr6ocNlOAOw2ig7sacOUSI_HCWKhmb/exec');
 </script>
 <style>
-html,body{margin:0;min-height:100%;background:#1A2645;color:#fff;font:500 16px/1.7 -apple-system,"Hiragino Sans",sans-serif}
-main{max-width:420px;margin:0 auto;padding:48px 24px;text-align:center}
-img{width:96px;height:96px;border-radius:22px}
-h1{font-size:24px;margin:14px 0 4px}
-p{color:#A6B2CC;margin:0 0 24px}
-ol{text-align:left;background:#fff;color:#151B2B;border-radius:18px;padding:18px 18px 18px 40px;margin:0 0 20px}
-ol li{margin:6px 0}
-b{color:#1A2645}
-.go{display:block;height:52px;line-height:52px;border-radius:26px;background:#FF9D45;color:#1A2645;font-weight:800;text-decoration:none}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#1A2645;color:#fff;font:500 16px/1.6 -apple-system,"Hiragino Sans",sans-serif;font-feature-settings:"palt";word-break:keep-all;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){body{word-break:auto-phrase}}
+main{max-width:420px;margin:0 auto;padding:36px 18px 40px}
+.hd{display:flex;align-items:center;gap:14px;margin:0 4px 22px}
+.hd img{width:64px;height:64px;border-radius:15px;flex:none}
+h1{font-size:22px;line-height:1.35;margin:0;font-weight:800}
+.hd p{margin:2px 0 0;color:#C4CEE2;font-size:14px}
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tabs button{flex:1;height:40px;border:0;border-radius:20px;font:inherit;font-weight:700;font-size:15px;background:none;color:#C4CEE2;box-shadow:inset 0 0 0 1px #2F4070}
+.tabs button.on{background:#fff;color:#1A2645;box-shadow:none}
+ol{list-style:none;margin:0;padding:0;background:#fff;color:#151B2B;border-radius:18px;overflow:hidden}
+li{display:flex;gap:14px;align-items:flex-start;padding:16px}
+li+li{border-top:1px solid #E7EAF0}
+.n{flex:none;width:30px;height:30px;border-radius:15px;background:#1A2645;color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.t{font-size:17px;font-weight:700;line-height:1.5}
+.s{font-size:14px;color:#5D6577;margin-top:2px}
+.k{display:inline-flex;align-items:center;gap:4px;vertical-align:-5px;padding:2px 8px;border-radius:8px;background:#F1F3F7;color:#1A2645;font-weight:800;white-space:nowrap}
+.k svg{display:block}
+.done{margin:14px 4px 26px;color:#C4CEE2;font-size:14px}
+.go{display:block;height:52px;line-height:52px;border-radius:26px;text-align:center;box-shadow:inset 0 0 0 1.5px #A3AFC8;color:#fff;font-weight:700;text-decoration:none}
+li>div{flex:1;min-width:0}
+.fig{margin-top:10px;border-radius:12px;background:#F1F3F7;padding:8px;font-size:13.5px;color:#151B2B;font-weight:600}
+.hl{box-shadow:0 0 0 2.5px #FF9D45;background:#FFF4EA!important;border-radius:10px}
+.bar{display:flex;justify-content:space-around;align-items:center;color:#2F7BF6}
+.bar span{width:38px;height:38px;display:grid;place-items:center}
+.sheet div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#fff;border-radius:10px}
+.sheet div+div{margin-top:5px}
+.sheet .dim{opacity:.45}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 4px 8px}
+.bl{color:#2F7BF6}
+.top .hl{padding:3px 10px}
+.app{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:8px}
+.app img{width:34px;height:34px;border-radius:8px;background:#1A2645}
+.addr{flex:1;height:34px;border-radius:17px;background:#fff;color:#5D6577;display:flex;align-items:center;padding:0 12px;font-weight:500;overflow:hidden;white-space:nowrap}
+.btns{display:flex;justify-content:flex-end;gap:16px;padding:10px 6px 2px;color:#1A73E8}
+.btns span{padding:3px 10px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
+<div class="hd">
 <img src="icon-192.png" alt="">
-<h1>Workspace</h1>
-<p>ホーム画面に置くための入口です</p>
-<ol>
-<li><b>iPhone</b>：下の共有ボタン（□↑）→「ホーム画面に追加」→「追加」</li>
-<li><b>Android</b>：右上の「⋮」→「ホーム画面に追加」→「追加」</li>
-<li>置いたアイコンから開くと、Workspace が開きます</li>
+<div><h1>Workspace をホーム画面に置く</h1><p>一度置けば、次からはアイコンを押すだけで開きます</p></div>
+</div>
+
+<div class="tabs" role="tablist">
+<button id="b-ios" role="tab" onclick="show('ios')">iPhone</button>
+<button id="b-and" role="tab" onclick="show('and')">Android</button>
+</div>
+
+<ol id="ios">
+<li><span class="n">1</span><div><div class="t">画面の下にある <span class="k"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/></svg></span> を押す</div><div class="s">見当たらないときは、右下の「…」を押してから「共有」</div><div class="fig bar" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span><span class="hl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/></svg></span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="13" height="13" rx="2"/><path d="M16 19v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h1"/></svg></span></div></div></li>
+<li><span class="n">2</span><div><div class="t">「ホーム画面に追加」 <span class="k"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span> を押す</div><div class="s">出てきた一覧を上へずらすと、下の方にあります</div><div class="fig sheet" aria-hidden="true"><div class="dim"><span>お気に入りに追加</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div><div class="dim"><span>ページを検索</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></div><div class="hl"><span>ホーム画面に追加</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></div><div class="dim"><span>マークアップ</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></div></div></div></li>
+<li><span class="n">3</span><div><div class="t">右上の「追加」を押す</div><div class="s">名前は「Workspace」のままで大丈夫です</div><div class="fig" aria-hidden="true"><div class="top"><span class="bl">キャンセル</span><b>ホーム画面に追加</b><span class="hl bl"><b>追加</b></span></div><div class="app"><img src="icon-192.png" alt=""><span>Workspace</span></div></div></div></li>
 </ol>
-<a class="go" href="https://script.google.com/a/macros/suzuya-c.com/s/AKfycbyV7YtMBVql9njPkH8cZOTArw7f19muSaeMtfnr6ocNlOAOw2ig7sacOUSI_HCWKhmb/exec">いま開く</a>
+
+<ol id="and" hidden>
+<li><span class="n">1</span><div><div class="t">右上の <span class="k"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span> を押す</div><div class="s">Chrome で開いているときの手順です</div><div class="fig" aria-hidden="true" style="display:flex;align-items:center;gap:8px"><span class="addr">5hsc9brjry-arch.github.io</span><span class="hl" style="width:38px;height:38px;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span></div></div></li>
+<li><span class="n">2</span><div><div class="t">「ホーム画面に追加」を押す</div><div class="s">「インストール」と出たときは、そちらを押します</div><div class="fig sheet" aria-hidden="true"><div class="dim"><span>履歴</span></div><div class="dim"><span>ダウンロード</span></div><div class="hl"><span>ホーム画面に追加</span></div><div class="dim"><span>設定</span></div></div></div></li>
+<li><span class="n">3</span><div><div class="t">「追加」を押す</div><div class="s">名前は「Workspace」のままで大丈夫です</div><div class="fig" aria-hidden="true"><b style="display:block;padding:2px 4px 8px">ホーム画面に追加</b><div class="app"><img src="icon-192.png" alt=""><span>Workspace</span></div><div class="btns"><span>キャンセル</span><span class="hl"><b>追加</b></span></div></div></div></li>
+</ol>
+
+<p class="done">ホーム画面に紺のアイコンが出たら完了です。このページはもう開かなくて大丈夫です。</p>
+
+<a class="go" href="https://script.google.com/a/macros/suzuya-c.com/s/AKfycbyV7YtMBVql9njPkH8cZOTArw7f19muSaeMtfnr6ocNlOAOw2ig7sacOUSI_HCWKhmb/exec">置かずに、今すぐ開く</a>
 </main>
 <script>
+function show(k) {
+  ['ios', 'and'].forEach(function (x) {
+    document.getElementById(x).hidden = x !== k;
+    var b = document.getElementById('b-' + x);
+    b.className = x === k ? 'on' : ''; b.setAttribute('aria-selected', String(x === k));
+  });
+}
+show(/Android/i.test(navigator.userAgent) ? 'and' : 'ios');
 // このまま「ホーム画面に追加」すると、アイコンから開いたとき社内ページへ移るように印を付けておく
 if (!/[?&]go\b/.test(location.search)) history.replaceState(null, '', location.pathname + '?go=1');
 </script>
